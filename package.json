@@ -1,0 +1,20 @@
+{
+  "name": "ai-app-factory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI App Factory for Kids & Teens — describe an app idea in plain language and watch AI build a playable mini-app, then publish, browse trending apps, and remix them.",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  }
+}

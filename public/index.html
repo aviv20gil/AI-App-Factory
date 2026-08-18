@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>מפעל האפליקציות של AI 🏭✨</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏭</text></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏭 מפעל האפליקציות <span class="brand-sub">של AI</span></div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="trending">🔥 טרנדי</button>
+      <button class="tab-btn" data-tab="create">✨ צור אפליקציה</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== TRENDING FEED ===================== -->
+    <section id="tab-trending" class="tab-panel active">
+      <div class="feed-toolbar">
+        <h1>🔥 החם ביותר עכשיו</h1>
+        <div class="filters" id="category-filters">
+          <button class="chip active" data-cat="">הכל</button>
+          <button class="chip" data-cat="game">🎮 משחקים</button>
+          <button class="chip" data-cat="quiz">🧠 חידונים</button>
+          <button class="chip" data-cat="creative">🎨 יצירה</button>
+          <button class="chip" data-cat="tool">🛠️ כלים</button>
+        </div>
+      </div>
+      <div id="app-grid" class="app-grid"></div>
+    </section>
+
+    <!-- ===================== CREATE ===================== -->
+    <section id="tab-create" class="tab-panel">
+      <div class="create-wrap">
+        <h1 id="create-heading">✨ ספר/י לי איזו אפליקציה תרצה/י!</h1>
+        <p class="subtitle" id="create-subtitle">
+          תכתוב/י במילים שלך — ואני אבנה לך אפליקציה או משחק קטן שרצים ישר בדפדפן.
+        </p>
+
+        <div id="remix-banner" class="remix-banner hidden">
+          🔀 עושה רימיקס ל: <strong id="remix-title"></strong>
+          <button id="cancel-remix" class="link-btn">ביטול</button>
+        </div>
+
+        <div class="examples" id="examples">
+          <button class="example-chip">🐶 אפליקציה שבה אני מטפל בכלב וירטואלי</button>
+          <button class="example-chip">🌍 משחק שבו צריך להציל את כדור הארץ</button>
+          <button class="example-chip">🧮 אפליקציה שעוזרת לי ללמוד למבחן</button>
+          <button class="example-chip">🧟 משחק בריחה מזומבים עם טיימר</button>
+        </div>
+
+        <textarea id="prompt-input" rows="3" maxlength="500"
+          placeholder="לדוגמה: אני רוצה משחק שבו אני חייזר שאוסף כוכבים בחלל..."></textarea>
+
+        <button id="generate-btn" class="primary-btn">✨ צור לי אותה!</button>
+        <p id="generate-error" class="error-msg hidden"></p>
+      </div>
+
+      <!-- Loading state -->
+      <div id="loading-state" class="loading-state hidden">
+        <div class="spinner">🛠️</div>
+        <p>ה-AI בונה את האפליקציה שלך... זה ייקח כמה שניות</p>
+      </div>
+
+      <!-- Preview / publish state -->
+      <div id="preview-state" class="preview-state hidden">
+        <h2><span id="preview-emoji"></span> <span id="preview-title"></span></h2>
+        <div class="preview-frame-wrap">
+          <iframe id="preview-frame" sandbox="allow-scripts" title="תצוגה מקדימה"></iframe>
+        </div>
+        <div class="preview-actions">
+          <button id="publish-btn" class="primary-btn">🚀 פרסם לטרנדי</button>
+          <button id="retry-btn" class="secondary-btn">🔄 נסה רעיון אחר</button>
+        </div>
+        <p id="publish-success" class="success-msg hidden">פורסם בהצלחה! 🎉 עוברים לטרנדי...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PLAY MODAL ===================== -->
+  <div id="play-modal" class="modal hidden">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <div><span id="modal-emoji"></span> <span id="modal-title"></span></div>
+        <button id="modal-close" class="icon-btn">✖</button>
+      </div>
+      <div class="modal-frame-wrap">
+        <iframe id="modal-frame" sandbox="allow-scripts" title="שחק"></iframe>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-like" class="chip">🤍 <span id="modal-like-count">0</span></button>
+        <button id="modal-remix" class="secondary-btn">🔀 רימיקס</button>
+        <span class="modal-plays">👁️ <span id="modal-play-count">0</span> שיחקו</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
